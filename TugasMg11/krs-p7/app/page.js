@@ -1,29 +1,32 @@
 "use client";
 import { useEffect, useState } from "react";
+import FormMatkul from "./FormMatkul";
 
-const API = "http://127.0.0.1:8000";
+const API = "http://localhost:8000";
 
 export default function Beranda() {
   const [matkul, setMatkul] = useState([]);
   const [memuat, setMemuat] = useState(true);
   const [gagal, setGagal] = useState("");
 
+  async function muat() {
+    try {
+      const r = await fetch(`${API}/matkul`);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      console.log("SUKSES: data diterima", d);
+      setMatkul(d);
+      setGagal("");
+    } catch (e) {
+      console.error("GAGAL:", e);
+      setGagal(e.message);
+    } finally {
+      setMemuat(false);
+    }
+  }
+
   useEffect(() => {
-    fetch(`${API}/matkul`)
-      .then((r) => {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      })
-      .then((d) => {
-        console.log("SUKSES: data diterima", d);
-        setMatkul(d);
-        setGagal("");
-      })
-      .catch((e) => {
-        console.error("GAGAL:", e);
-        setGagal(e.message);
-      })
-      .finally(() => setMemuat(false));
+    muat();
   }, []);
 
   if (memuat) return <p>Memuat…</p>;
@@ -39,6 +42,9 @@ export default function Beranda() {
           </li>
         ))}
       </ul>
+
+      <h2>Tambah Mata Kuliah</h2>
+      <FormMatkul onSukses={muat} />
     </main>
   );
 }
