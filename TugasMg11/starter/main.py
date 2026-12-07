@@ -5,10 +5,10 @@ from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI(title="API KRS")
 
 app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+ CORSMiddleware,
+ allow_origins=["http://localhost:3000"],
+ allow_methods=["*"],
+ allow_headers=["*"],
 )
 
 DATA: list[dict] = [
