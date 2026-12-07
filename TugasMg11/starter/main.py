@@ -37,6 +37,15 @@ def tambah_matkul(matkul: MatkulIn):
     DATA.append(baru)
     return baru
 
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah_matkul(kode: str, matkul: MatkulIn):
+    for m in DATA:
+        if m["kode"] == kode:
+            m["nama"] = matkul.nama
+            m["sks"] = matkul.sks
+            return m
+    raise HTTPException(status_code=404, detail=f"Matkul {kode} tidak ditemukan")
+
 @app.get("/")
 def beranda():
     return {"pesan": "API KRS berjalan"}
