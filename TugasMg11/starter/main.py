@@ -22,4 +22,9 @@ DATA: list[dict] = [
 def beranda():
     return {"pesan": "API KRS berjalan"}
 
-
+@app.get("/matkul")
+def daftar_matkul(sks: int | None = None, batas: int = 13):
+    hasil = DATA
+    if sks is not None:
+        hasil = [m for m in hasil if m["sks"] == sks]
+    return hasil[:batas]
