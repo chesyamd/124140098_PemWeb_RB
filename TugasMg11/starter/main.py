@@ -28,6 +28,15 @@ class MatkulOut(BaseModel):
     nama: str
     sks: int
 
+@app.post("/matkul", status_code=201, response_model=MatkulOut)
+def tambah_matkul(matkul: MatkulIn):
+    for m in DATA:
+        if m["kode"] == matkul.kode:
+            raise HTTPException(status_code=409, detail=f"Kode {matkul.kode} sudah ada")
+    baru = matkul.model_dump()
+    DATA.append(baru)
+    return baru
+
 @app.get("/")
 def beranda():
     return {"pesan": "API KRS berjalan"}
