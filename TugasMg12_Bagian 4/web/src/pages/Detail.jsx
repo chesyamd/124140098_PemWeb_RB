@@ -17,10 +17,13 @@ export default function Detail() {
     )
   }
 
-  const konfirmasiHapus = () => {
-    if (window.confirm(`Hapus "${item.judul}"?`)) {
-      hapus(item.id)
+  const konfirmasiHapus = async () => {
+    if (!window.confirm(`Hapus "${item.judul}"?`)) return
+    try {
+      await hapus(item.id)
       navigate('/koleksi')
+    } catch (err) {
+      window.alert(err.message)
     }
   }
 

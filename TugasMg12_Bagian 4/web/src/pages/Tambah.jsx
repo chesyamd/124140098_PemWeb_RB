@@ -3,8 +3,13 @@ import { useNavigate } from 'react-router-dom'
 import useKoleksi from '../hooks/useKoleksi.js'
 import './Tambah.css'
 
-const AWAL = { judul: '', kategori: 'Daun', namaLatin: '', frekuensiSiram: '', kebutuhanCahaya: 'Teduh'}
-
+const AWAL = {
+  judul: '',
+  kategori_id: 1,
+  namaLatin: '',
+  frekuensiSiram: '',
+  kebutuhanCahaya: 'Teduh',
+}
 export default function Tambah() {
   const { tambah } = useKoleksi()
   const navigate = useNavigate()
@@ -13,14 +18,19 @@ export default function Tambah() {
 
   const ubah = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  const simpan = (e) => {
+    const simpan = async (e) => {
     e.preventDefault()
+    setGalat('')
     if (form.judul.trim().length < 3) {
       setGalat('Judul wajib diisi, minimal 3 karakter.')
       return
     }
-    tambah({ ...form, judul: form.judul.trim() })
-    navigate('/koleksi')
+    try {
+      await tambah({ ...form, judul: form.judul.trim(), kategori_id: Number(form.kategori_id) })
+      navigate('/koleksi')
+    } catch (err) {
+      setGalat(err.message)
+    }
   }
 
   return (
@@ -31,11 +41,11 @@ export default function Tambah() {
       <input id="judul" name="judul" value={form.judul} onChange={ubah} />
       {galat && <p role="alert">{galat}</p>}
 
-      <label htmlFor="kategori">Kategori</label>
-      <select id="kategori" name="kategori" value={form.kategori} onChange={ubah}>
-        <option>Daun</option>
-        <option>Bunga</option>
-        <option>Sukulen & Kaktus</option>
+      <label htmlFor="kategori_id">Kategori</label>
+      <select id="kategori_id" name="kategori_id" value={form.kategori_id} onChange={ubah}>
+        <option value="1">Daun</option>
+        <option value="2">Bunga</option>
+        <option value="3">Sukulen &amp; Kaktus</option>
       </select>
 
       <label htmlFor="namaLatin">Nama Latin</label>
@@ -46,9 +56,9 @@ export default function Tambah() {
 
       <label htmlFor="kebutuhanCahaya">Kebutuhan Cahaya</label>
       <select id="kebutuhanCahaya" name="kebutuhanCahaya" value={form.kebutuhanCahaya} onChange={ubah}>
-        <option value="rendah">Teduh</option>
-        <option value="sedang">Sedang</option>
-        <option value="tinggi">Penuh</option>
+        <option value="Teduh">Teduh</option>
+        <option value="Sedang">Sedang</option>
+        <option value="Penuh">Penuh</option>
       </select>
 
       <button id="idSimpan" type="submit">Simpan</button>
