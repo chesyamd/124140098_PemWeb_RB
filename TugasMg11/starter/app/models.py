@@ -9,3 +9,4 @@ class Matkul(Base):
     kode: Mapped[str] = mapped_column(unique=True)
     nama: Mapped[str] = mapped_column(Text)      # ← pakai Text, bukan default
     sks: Mapped[int]
+    deskripsi: Mapped[str | None] = mapped_column(Text, default=None)
