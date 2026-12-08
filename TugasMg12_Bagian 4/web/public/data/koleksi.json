@@ -1,0 +1,82 @@
+[
+  {
+    "id" : 1,
+    "judul": "Janda Bolong",
+    "kategori": "Daun",
+    "namaLatin": "Monstera adansonii",
+    "frekuensiSiram": "1 sampai 2 kali seminggu",
+    "kebutuhanCahaya": "Teduh"
+  },
+  {
+     "id" : 2,
+    "judul": "Lidah Mertua",
+    "kategori": "Daun",
+    "namaLatin": "Sansevieria trifasciata",
+    "frekuensiSiram": "1 sampai 2 minggu sekali",
+    "kebutuhanCahaya": "Sedang"
+  },
+  {
+     "id" : 3,
+    "judul": "Kuping Gajah",
+    "kategori": "Daun",
+    "namaLatin": "Anthurium crystallinum",
+    "frekuensiSiram": "2 sampai 3 kali seminggu",
+    "kebutuhanCahaya": "Sedang"
+  },
+  {
+     "id" : 4,
+    "judul": "Suplir",
+    "kategori": "Daun",
+    "namaLatin": "Adiantum cuneatum",
+    "frekuensiSiram": "1 sampai 2 kali sehari",
+    "kebutuhanCahaya": "Teduh"
+  },
+  {
+     "id" : 5,
+    "judul": "Mawar",
+    "kategori": "Bunga",
+    "namaLatin": "Rosa",
+    "frekuensiSiram": "Setiap hari",
+    "kebutuhanCahaya": "Penuh"
+  },
+  {
+     "id" : 6,
+    "judul": "Anggrek Bulan",
+    "kategori": "Bunga",
+    "namaLatin": "Rosa",
+    "frekuensiSiram": "Setiap hari",
+    "kebutuhanCahaya": "Penuh"
+  },
+  {
+     "id" : 7,
+    "judul": "Peach Lily",
+    "kategori": "Bunga",
+    "namaLatin": "Spathiphyllum wallisii",
+    "frekuensiSiram": "2x seminggu",
+    "kebutuhanCahaya": "Sedang"
+  },
+  {
+     "id" : 8,
+    "judul": "Lidah Buaya",
+    "kategori": "Sukulen & Kaktus",
+    "namaLatin": "Aloe Vera",
+    "frekuensiSiram": "2 minggu sekali",
+    "kebutuhanCahaya": "Penuh"
+  },
+  {
+     "id" : 9,
+    "judul": "Kaktus Centong",
+    "kategori": "Sukulen & Kaktus",
+    "namaLatin": "Opuntia cochenillifera",
+    "frekuensiSiram": "1 sampai 2 minggu sekali",
+    "kebutuhanCahaya": "Penuh"
+  },
+  {
+     "id" : 10,
+    "judul": "Sukulen Echeveria",
+    "kategori": "Sukulen & Kaktus",
+    "namaLatin": "Echeveria elegans",
+    "frekuensiSiram": "1 sampai 2 minggu sekali",
+    "kebutuhanCahaya": "Penuh"
+  }
+]
